@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ben Foods — Salgados Congelados para Food Service B2B</title>
+  <meta name="description" content="A Ben Foods transforma operações food service com salgados congelados padronizados. Qualidade consistente, eficiência operacional e mais margem para padarias, restaurantes e distribuidores." />
+  <meta name="keywords" content="salgados congelados, food service, B2B, padaria, restaurante, cafeteria, distribuidores, eficiência operacional, Maranhão" />
+  <meta name="author" content="Ben Foods" />
+  <meta property="og:title" content="Ben Foods — Salgados Congelados para Food Service" />
+  <meta property="og:description" content="Padrão, qualidade e eficiência pra sua operação vender melhor." />
+  <meta property="og:type" content="website" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Nunito:wght@700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: '#FFAA00',
+            'gold-light': '#FFB830',
+            navy: '#1C2B3A',
+            'dark': '#0A0A0A',
+          },
+          fontFamily: {
+            sans: ['DM Sans', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: #fff; color: #111; -webkit-font-smoothing: antialiased; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #0A0A0A; }
+    ::-webkit-scrollbar-thumb { background: #FFAA00; border-radius: 99px; }
+
+    /* Gold gradient utility */
+    .bg-gold-grad { background: linear-gradient(135deg, #FFAA00 0%, #FFB830 100%); }
+    .text-gold-grad {
+      background: linear-gradient(135deg, #FFAA00, #FFB830);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Nav underline hover */
+    .nav-link { position: relative; transition: color .2s; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 2px;
+      background: #FFAA00;
+      transition: width .3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    /* Card lift */
+    .lift { transition: transform .3s cubic-bezier(.4,0,.2,1), box-shadow .3s cubic-bezier(.4,0,.2,1); }
+    .lift:hover { transform: translateY(-6px); box-shadow: 0 24px 56px rgba(0,0,0,.13); }
+
+    /* Reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity .7s cubic-bezier(.4,0,.2,1), transform .7s cubic-bezier(.4,0,.2,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Input focus */
+    .field {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid #E0E0DA;
+      border-radius: 12px;
+      background: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: #111;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .field::placeholder { color: #9CA3AF; }
+    .field:focus { border-color: #FFAA00; box-shadow: 0 0 0 3px rgba(255,170,0,.14); }
+
+    /* Mobile menu */
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: block; }
+
+    /* Hero gradient overlay */
+    .hero-overlay {
+      background: linear-gradient(135deg, rgba(10,10,10,.97) 0%, rgba(28,43,58,.88) 60%, rgba(10,10,10,.92) 100%);
+    }
+
+    /* Cinematic quote section */
+    .quote-divider {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin: 4rem 0;
+    }
+    .quote-divider .line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,170,0,.25), transparent);
+    }
+    .quote-divider .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #FFAA00;
+      flex-shrink: 0;
+    }
+
+    /* Stat card */
+    .stat-card {
+      border-radius: 20px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 180px;
+    }
+
+    /* Select arrow */
+    select.field {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%239CA3AF'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 16px;
+      cursor: pointer;
+    }
+
+    /* Pulse badge */
+    @keyframes pulse-ring {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+    .pulse-dot::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: #FFAA00;
+      animation: pulse-ring 2s ease-out infinite;
+    }
+
+    /* Responsive helpers */
+    @media (min-width: 1024px) {
+      .lg-grid-2  { display: grid !important; grid-template-columns: 1fr 1fr !important; }
+      .lg-grid-2-asym { display: grid !important; grid-template-columns: 1.35fr 1fr !important; }
+      #sobre-img-col  { order: 1 !important; }
+      #sobre-text-col { order: 2 !important; }
+    }
+    @media (max-width: 600px) {
+      #porque-stats { grid-template-columns: 1fr !important; }
+      .stat-card { min-height: auto !important; }
+      .tel-email-grid { grid-template-columns: 1fr !important; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+<nav id="navbar" style="position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,10,10,.96);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.06);transition:box-shadow .3s;">
+  <div style="max-width:1280px;margin:0 auto;padding:0 32px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;height:76px;">
+
+      <!-- Logo -->
+      <a href="#" style="display:flex;align-items:center;text-decoration:none;">
+        <img src="./logo-ben-foods.png" alt="Ben Foods" style="height:64px;width:auto;object-fit:contain;" />
+      </a>
+
+      <!-- Desktop links -->
+      <div style="display:none;align-items:center;gap:40px;" id="desk-links">
+        <a href="#sobre"        class="nav-link" style="font-size:14px;font-weight:500;color:#9CA3AF;text-decoration:none;">Sobre</a>
+        <a href="#diferenciais" class="nav-link" style="font-size:14px;font-weight:500;color:#9CA3AF;text-decoration:none;">Diferenciais</a>
+        <a href="#por-que"      class="nav-link" style="font-size:14px;font-weight:500;color:#9CA3AF;text-decoration:none;">Por que a Ben Foods</a>
+        <a href="#contato"      class="nav-link" style="font-size:14px;font-weight:500;color:#9CA3AF;text-decoration:none;">Contato</a>
+      </div>
+
+      <!-- CTA desktop -->
+      <div style="display:none;" id="desk-cta">
+        <a href="#contato" class="bg-gold-grad" style="padding:10px 24px;border-radius:99px;font-size:13px;font-weight:700;color:#0A0A0A;text-decoration:none;display:inline-block;transition:opacity .2s,transform .2s;" onmouseover="this.style.opacity='.88';this.style.transform='translateY(-1px)'" onmouseout="this.style.opacity='1';this.style.transform='none'">
+          Solicitar Contato
+        </a>
+      </div>
+
+      <!-- Hamburger -->
+      <button id="menu-btn" style="background:none;border:none;cursor:pointer;color:#9CA3AF;display:flex;align-items:center;justify-content:center;" aria-label="Menu">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" style="background:rgba(10,10,10,.99);border-top:1px solid rgba(255,255,255,.06);">
+    <div style="padding:24px 32px;display:flex;flex-direction:column;gap:20px;">
+      <a href="#sobre"        style="color:#9CA3AF;font-weight:500;font-size:15px;text-decoration:none;">Sobre</a>
+      <a href="#diferenciais" style="color:#9CA3AF;font-weight:500;font-size:15px;text-decoration:none;">Diferenciais</a>
+      <a href="#por-que"      style="color:#9CA3AF;font-weight:500;font-size:15px;text-decoration:none;">Por que a Ben Foods</a>
+      <a href="#contato"      style="color:#9CA3AF;font-weight:500;font-size:15px;text-decoration:none;">Contato</a>
+      <a href="#contato" class="bg-gold-grad" style="padding:14px 24px;border-radius:99px;font-size:14px;font-weight:700;color:#0A0A0A;text-decoration:none;text-align:center;">Solicitar Contato</a>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section id="hero" style="position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;background:#000;">
+  <!-- BG gradient -->
+  <div style="position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 70% 70% at 70% 40%,rgba(255,170,0,.07),transparent),radial-gradient(ellipse 40% 50% at 10% 80%,rgba(255,170,0,.04),transparent);"></div>
+
+  <!-- Gold top line -->
+  <div style="position:absolute;top:0;left:0;right:0;height:3px;z-index:2;background:linear-gradient(90deg,transparent,#FFAA00,#FFB830,#FFAA00,transparent);"></div>
+
+  <!-- Content -->
+  <div style="position:relative;z-index:10;max-width:1280px;margin:0 auto;padding:120px 32px 80px;width:100%;">
+    <div style="display:grid;gap:64px;align-items:center;" id="hero-grid">
+
+      <!-- Left: Text -->
+      <div class="reveal">
+
+        <!-- Headline -->
+        <h1 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(38px,5.5vw,72px);font-weight:800;color:#fff;line-height:1.04;letter-spacing:-.02em;margin-bottom:24px;">
+          Transformamos<br/>
+          <span class="text-gold-grad">operações premium</span><br/>
+          em operações<br/>inteligentes.
+        </h1>
+
+        <!-- Sub -->
+        <p style="font-size:18px;color:#9CA3AF;line-height:1.7;margin-bottom:40px;max-width:520px;">
+          A Ben Foods entrega salgados congelados padronizados para operações food service que precisam de
+          <strong style="color:#E5E7EB;font-weight:600;">eficiência, qualidade e escala</strong>.
+        </p>
+
+        <!-- CTAs -->
+        <div style="display:flex;flex-wrap:wrap;gap:14px;">
+          <a href="#contato" class="bg-gold-grad" style="display:inline-flex;align-items:center;gap:8px;padding:16px 32px;border-radius:99px;font-weight:700;font-size:15px;color:#0A0A0A;text-decoration:none;box-shadow:0 8px 32px rgba(255,170,0,.32);transition:transform .2s,box-shadow .2s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 16px 40px rgba(255,170,0,.4)'" onmouseout="this.style.transform='none';this.style.boxShadow='0 8px 32px rgba(255,170,0,.32)'">
+            Solicitar Contato
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        </div>
+
+      </div>
+
+
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div style="position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:10;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.35;pointer-events:none;">
+    <span style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9CA3AF;font-weight:600;">Scroll</span>
+    <div style="width:1px;height:36px;background:linear-gradient(180deg,#9CA3AF,transparent);"></div>
+  </div>
+</section>
+
+
+
+
+<!-- ============================================================
+     SOBRE
+     ============================================================ -->
+<section id="sobre" style="padding:120px 0;background:#fff;">
+  <div style="max-width:1280px;margin:0 auto;padding:0 32px;">
+
+    <!-- Label -->
+    <div class="reveal" style="display:flex;align-items:center;gap:14px;margin-bottom:64px;">
+      <div style="width:32px;height:2px;background:#FFAA00;"></div>
+      <span style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FFAA00;">Sobre a empresa</span>
+    </div>
+
+    <!-- Editorial two-col -->
+    <div style="display:grid;gap:80px;align-items:start;" id="sobre-grid">
+
+      <!-- Left: headline -->
+      <div class="reveal" id="sobre-headline-col">
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(36px,4.5vw,60px);font-weight:700;color:#111;line-height:1.06;letter-spacing:-.02em;">
+          Feito pra quem<br/>não aceita<br/>
+          <span style="color:#FFAA00;">menos que<br/>o padrão.</span>
+        </h2>
+      </div>
+
+      <!-- Right: copy + points -->
+      <div class="reveal" id="sobre-text-col">
+        <p style="font-size:18px;color:#6B7280;line-height:1.75;margin-bottom:20px;">
+          A Ben Foods é uma indústria de salgados congelados focada no food service. A gente entrega produto padronizado, com qualidade consistente, que facilita a operação e ajuda o cliente a <strong style="color:#374151;font-weight:600;">vender mais com margem</strong>.
+        </p>
+        <p style="font-size:15px;color:#9CA3AF;line-height:1.75;margin-bottom:48px;">
+          Nascemos no Maranhão com a missão de transformar como operações food service se abastecem. Chega de variação de qualidade, chega de perda por inconsistência. Com a Ben Foods, você tem previsibilidade, eficiência e resultado.
+        </p>
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div class="bg-gold-grad" style="width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="11" height="11" fill="none" stroke="white" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <span style="font-size:15px;color:#374151;font-weight:600;">Produto industrial com qualidade consistente</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div class="bg-gold-grad" style="width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="11" height="11" fill="none" stroke="white" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <span style="font-size:15px;color:#374151;font-weight:600;">Logística pensada para operação contínua</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div class="bg-gold-grad" style="width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="11" height="11" fill="none" stroke="white" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <span style="font-size:15px;color:#374151;font-weight:600;">Parceria B2B de longo prazo com foco em resultado</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     DIFERENCIAIS
+     ============================================================ -->
+<section id="diferenciais" style="padding:120px 0;background:#F5F5F2;">
+  <div style="max-width:1280px;margin:0 auto;padding:0 32px;">
+
+    <!-- Header -->
+    <div class="reveal" style="text-align:center;margin-bottom:80px;">
+      <div style="display:inline-flex;align-items:center;gap:14px;margin-bottom:16px;">
+        <div style="width:28px;height:2px;background:#FFAA00;"></div>
+        <span style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FFAA00;">O que entregamos</span>
+        <div style="width:28px;height:2px;background:#FFAA00;"></div>
+      </div>
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,4vw,52px);font-weight:800;color:#111;letter-spacing:-.02em;line-height:1.1;margin-bottom:16px;">
+        Diferenciais que mudam a operação
+      </h2>
+      <p style="font-size:17px;color:#9CA3AF;max-width:520px;margin:0 auto;line-height:1.7;">
+        Cada produto Ben Foods é desenvolvido para resolver problemas reais de quem opera no food service.
+      </p>
+    </div>
+
+    <!-- Cards grid -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;">
+
+      <div class="reveal lift" style="background:#fff;border-radius:20px;padding:36px;border:1px solid #EBEBE6;box-shadow:0 4px 16px rgba(0,0,0,.04);">
+        <div style="width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(255,170,0,.1);margin-bottom:24px;">
+          <svg width="22" height="22" fill="none" stroke="#FFAA00" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:800;color:#111;margin-bottom:10px;">Padronização</h3>
+        <p style="font-size:14px;color:#9CA3AF;line-height:1.7;">Cada produto sai exatamente igual ao anterior. Sem variação, sem surpresa. Seu cliente recebe sempre o que espera — lote a lote.</p>
+      </div>
+
+      <div class="reveal lift" style="background:#fff;border-radius:20px;padding:36px;border:1px solid #EBEBE6;box-shadow:0 4px 16px rgba(0,0,0,.04);">
+        <div style="width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(255,170,0,.1);margin-bottom:24px;">
+          <svg width="22" height="22" fill="none" stroke="#FFAA00" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+        </div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:800;color:#111;margin-bottom:10px;">Qualidade Consistente</h3>
+        <p style="font-size:14px;color:#9CA3AF;line-height:1.7;">Produção industrial com controle rigoroso em cada etapa. O padrão não cai, independente do volume do pedido ou do dia da semana.</p>
+      </div>
+
+      <div class="reveal lift" style="border-radius:20px;padding:36px;background:linear-gradient(135deg,#0A0A0A 0%,#1C2B3A 100%);position:relative;overflow:hidden;">
+        <div style="width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(255,170,0,.18);margin-bottom:24px;">
+          <svg width="22" height="22" fill="none" stroke="#FFAA00" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:800;color:#fff;margin-bottom:10px;">Eficiência Operacional</h3>
+        <p style="font-size:14px;color:rgba(255,255,255,.5);line-height:1.7;">Produto pronto pra entrar na operação. Menos preparo, menos tempo, menos falha. Sua equipe foca no que importa.</p>
+        <div style="position:absolute;bottom:-20px;right:-20px;width:100px;height:100px;border-radius:50%;background:#FFAA00;opacity:.1;filter:blur(24px);"></div>
+      </div>
+
+      <div class="reveal lift" style="background:#fff;border-radius:20px;padding:36px;border:1px solid #EBEBE6;box-shadow:0 4px 16px rgba(0,0,0,.04);">
+        <div style="width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(255,170,0,.1);margin-bottom:24px;">
+          <svg width="22" height="22" fill="none" stroke="#FFAA00" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:800;color:#111;margin-bottom:10px;">Facilidade de Preparo</h3>
+        <p style="font-size:14px;color:#9CA3AF;line-height:1.7;">Processo simples, rápido e à prova de erro. Qualquer colaborador executa. Você não depende de especialistas na cozinha.</p>
+      </div>
+
+      <div class="reveal lift" style="background:#fff;border-radius:20px;padding:36px;border:1px solid #EBEBE6;box-shadow:0 4px 16px rgba(0,0,0,.04);">
+        <div style="width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(255,170,0,.1);margin-bottom:24px;">
+          <svg width="22" height="22" fill="none" stroke="#FFAA00" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+        </div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:800;color:#111;margin-bottom:10px;">Melhor Margem</h3>
+        <p style="font-size:14px;color:#9CA3AF;line-height:1.7;">Menos desperdício, menos retrabalho e mais velocidade. O ganho em eficiência aparece direto no resultado financeiro da operação.</p>
+      </div>
+
+      <div class="reveal lift" style="background:#fff;border-radius:20px;padding:36px;border:1px solid #EBEBE6;box-shadow:0 4px 16px rgba(0,0,0,.04);">
+        <div style="width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(255,170,0,.1);margin-bottom:24px;">
+          <svg width="22" height="22" fill="none" stroke="#FFAA00" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
+        </div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:800;color:#111;margin-bottom:10px;">Escalabilidade</h3>
+        <p style="font-size:14px;color:#9CA3AF;line-height:1.7;">Cresce com você. Do pequeno ao grande volume, o produto mantém o mesmo padrão. Sua operação escala sem perder qualidade.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     POR QUE BEN FOODS
+     ============================================================ -->
+<section id="por-que" style="padding:120px 0;background:#0A0A0A;">
+  <div style="max-width:1280px;margin:0 auto;padding:0 32px;">
+    <div style="display:grid;gap:80px;align-items:center;" id="porque-grid">
+
+      <!-- Text -->
+      <div class="reveal" id="porque-text">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+          <div style="width:32px;height:2px;background:#FFAA00;"></div>
+          <span style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FFAA00;">Por que nos escolher</span>
+        </div>
+
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,4vw,52px);font-weight:800;color:#fff;line-height:1.08;letter-spacing:-.02em;margin-bottom:28px;">
+          A Ben Foods resolve<br/>o que atrapalha<br/>
+          <span style="color:#FFAA00;">sua operação.</span>
+        </h2>
+
+        <p style="font-size:17px;color:#6B7280;line-height:1.75;margin-bottom:40px;">
+          A Ben Foods resolve um problema comum: produto que varia e atrapalha a operação. A gente entrega padrão, qualidade e facilidade de preparo, pra você vender mais sem dor de cabeça.
+        </p>
+
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);">
+            <div style="width:32px;height:32px;border-radius:50%;background:rgba(239,68,68,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="14" height="14" fill="none" stroke="#F87171" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </div>
+            <span style="font-size:14px;color:#6B7280;text-decoration:line-through;">Produto inconsistente que compromete a venda</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);">
+            <div style="width:32px;height:32px;border-radius:50%;background:rgba(239,68,68,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="14" height="14" fill="none" stroke="#F87171" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </div>
+            <span style="font-size:14px;color:#6B7280;text-decoration:line-through;">Perda operacional e desperdício constante</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);">
+            <div style="width:32px;height:32px;border-radius:50%;background:rgba(239,68,68,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="14" height="14" fill="none" stroke="#F87171" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </div>
+            <span style="font-size:14px;color:#6B7280;text-decoration:line-through;">Dificuldade de escalar sem perder qualidade</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);">
+            <div style="width:32px;height:32px;border-radius:50%;background:rgba(239,68,68,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="14" height="14" fill="none" stroke="#F87171" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </div>
+            <span style="font-size:14px;color:#6B7280;text-decoration:line-through;">Margem apertada por baixa eficiência</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="reveal" id="porque-stats" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+
+        <div class="stat-card" style="background:rgba(255,170,0,.08);border:1px solid rgba(255,170,0,.22);">
+          <svg width="28" height="28" fill="none" stroke="#FFAA00" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          <div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:38px;font-weight:800;color:#fff;line-height:1;">+40%</div>
+            <div style="font-size:13px;font-weight:600;color:#FFAA00;margin-top:6px;">Mais produtividade</div>
+            <div style="font-size:11px;color:#4B5563;margin-top:4px;">na operação do cliente</div>
+          </div>
+        </div>
+
+        <div class="stat-card" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);">
+          <svg width="28" height="28" fill="none" stroke="#FFAA00" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          <div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:38px;font-weight:800;color:#fff;line-height:1;">−60%</div>
+            <div style="font-size:13px;font-weight:600;color:#FFAA00;margin-top:6px;">Menos desperdício</div>
+            <div style="font-size:11px;color:#4B5563;margin-top:4px;">com produto padronizado</div>
+          </div>
+        </div>
+
+        <div class="stat-card" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);">
+          <svg width="28" height="28" fill="none" stroke="#FFAA00" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:38px;font-weight:800;color:#fff;line-height:1;">Zero</div>
+            <div style="font-size:13px;font-weight:600;color:#FFAA00;margin-top:6px;">Falhas de padrão</div>
+            <div style="font-size:11px;color:#4B5563;margin-top:4px;">é nosso objetivo diário</div>
+          </div>
+        </div>
+
+        <div class="stat-card" style="background:rgba(255,170,0,.08);border:1px solid rgba(255,170,0,.22);">
+          <svg width="28" height="28" fill="none" stroke="#FFAA00" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:38px;font-weight:800;color:#fff;line-height:1;">↑ Margem</div>
+            <div style="font-size:13px;font-weight:600;color:#FFAA00;margin-top:6px;">Mais rentabilidade</div>
+            <div style="font-size:11px;color:#4B5563;margin-top:4px;">por eficiência operacional</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     POSICIONAMENTO / CINEMATIC QUOTES
+     ============================================================ -->
+<section id="posicionamento" style="padding:120px 0;background:#111;position:relative;overflow:hidden;">
+
+  <div style="position:relative;z-index:10;max-width:1000px;margin:0 auto;padding:0 32px;">
+    <div class="reveal" style="text-align:center;margin-bottom:80px;">
+      <div style="display:inline-flex;align-items:center;gap:14px;">
+        <div style="width:28px;height:2px;background:#FFAA00;"></div>
+        <span style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FFAA00;">Nosso posicionamento</span>
+        <div style="width:28px;height:2px;background:#FFAA00;"></div>
+      </div>
+    </div>
+
+    <div class="reveal" style="text-align:center;">
+      <p style="font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,4.5vw,56px);font-weight:800;color:#fff;line-height:1.1;letter-spacing:-.02em;">
+        "Produto bom não basta.<br/>
+        <span style="color:#FFAA00;">Ele precisa funcionar</span><br/>
+        na operação."
+      </p>
+    </div>
+
+    <div class="reveal quote-divider"><div class="line"></div><div class="dot"></div><div class="line"></div></div>
+
+    <div class="reveal" style="text-align:center;">
+      <p style="font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,4.5vw,56px);font-weight:800;line-height:1.1;letter-spacing:-.02em;color:rgba(255,255,255,.3);">
+        "Menos improviso.<br/>
+        <span style="color:#fff;">Mais padrão."</span>
+      </p>
+    </div>
+
+    <div class="reveal quote-divider"><div class="line"></div><div class="dot"></div><div class="line"></div></div>
+
+    <div class="reveal" style="text-align:center;">
+      <p style="font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,4.5vw,56px);font-weight:800;color:#fff;line-height:1.1;letter-spacing:-.02em;">
+        "Eficiência<br/>
+        <span style="color:#FFAA00;">também é sabor."</span>
+      </p>
+    </div>
+
+    <div class="reveal quote-divider"><div class="line"></div><div class="dot"></div><div class="line"></div></div>
+
+    <div class="reveal" style="text-align:center;">
+      <p style="font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,4.5vw,56px);font-weight:800;line-height:1.1;letter-spacing:-.02em;color:rgba(255,255,255,.3);">
+        "Seu time produz<br/>
+        <span style="color:#fff;">mais com menos esforço."</span>
+      </p>
+    </div>
+
+    <div class="reveal" style="text-align:center;margin-top:80px;">
+      <a href="#contato" class="bg-gold-grad" style="display:inline-flex;align-items:center;gap:12px;padding:20px 44px;border-radius:99px;font-weight:700;font-size:16px;color:#0A0A0A;text-decoration:none;box-shadow:0 12px 48px rgba(255,170,0,.35);transition:transform .2s,box-shadow .2s;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 20px 56px rgba(255,170,0,.45)'" onmouseout="this.style.transform='none';this.style.boxShadow='0 12px 48px rgba(255,170,0,.35)'">
+        Quero transformar minha operação
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     FORMULÁRIO DE CAPTAÇÃO
+     ============================================================ -->
+<section id="contato" style="padding:120px 0;background:#fff;">
+  <div style="max-width:1280px;margin:0 auto;padding:0 32px;">
+    <div style="display:grid;gap:80px;align-items:start;" id="form-grid">
+
+      <!-- Left info -->
+      <div class="reveal" id="form-info">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+          <div style="width:32px;height:2px;background:#FFAA00;"></div>
+          <span style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FFAA00;">Vamos conversar</span>
+        </div>
+
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,4vw,52px);font-weight:800;color:#111;line-height:1.08;letter-spacing:-.02em;margin-bottom:20px;">
+          Pronto para elevar<br/>sua operação?
+        </h2>
+
+        <p style="font-size:17px;color:#9CA3AF;line-height:1.75;margin-bottom:40px;">
+          Nossa equipe comercial entra em contato rapidamente. Vamos entender sua operação e mostrar como a Ben Foods pode transformar seus resultados.
+        </p>
+
+        <div style="display:flex;flex-direction:column;gap:18px;margin-bottom:40px;">
+          <div style="display:flex;align-items:center;gap:16px;">
+            <div style="width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(255,170,0,.1);">
+              <svg width="18" height="18" fill="none" stroke="#FFAA00" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <div>
+              <div style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9CA3AF;margin-bottom:2px;">Email</div>
+              <div style="font-size:15px;font-weight:600;color:#374151;">contato@benfoods.com.br</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px;">
+            <div style="width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(255,170,0,.1);">
+              <svg width="18" height="18" fill="none" stroke="#FFAA00" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            </div>
+            <div>
+              <div style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9CA3AF;margin-bottom:2px;">WhatsApp / Telefone</div>
+              <div style="font-size:15px;font-weight:600;color:#374151;">(98) 9 8480-1255</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px;">
+            <div style="width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(255,170,0,.1);">
+              <svg width="18" height="18" fill="none" stroke="#FFAA00" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <div>
+              <div style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9CA3AF;margin-bottom:2px;">Localização</div>
+              <div style="font-size:15px;font-weight:600;color:#374151;">Maranhão, Brasil</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Form -->
+      <div class="reveal" id="form-col">
+        <div id="form-card" style="border-radius:24px;padding:44px;background:#F5F5F2;border:1px solid #EBEBE6;">
+          <h3 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:800;color:#111;margin-bottom:8px;">Solicite um contato comercial</h3>
+          <p style="font-size:14px;color:#9CA3AF;margin-bottom:32px;">Preencha os dados e nossa equipe entra em contato em até 24 horas.</p>
+
+          <form id="lead-form" novalidate style="display:flex;flex-direction:column;gap:18px;">
+            <div>
+              <label style="display:block;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#6B7280;margin-bottom:8px;">Nome completo *</label>
+              <input class="field" type="text" name="nome" required placeholder="Seu nome completo" />
+            </div>
+
+            <div>
+              <label style="display:block;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#6B7280;margin-bottom:8px;">Empresa *</label>
+              <input class="field" type="text" name="empresa" required placeholder="Nome da sua empresa" />
+            </div>
+
+            <div class="tel-email-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+              <div>
+                <label style="display:block;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#6B7280;margin-bottom:8px;">Telefone *</label>
+                <input class="field" type="tel" name="telefone" id="telefone" required placeholder="(00) 00000-0000" />
+              </div>
+              <div>
+                <label style="display:block;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#6B7280;margin-bottom:8px;">Email *</label>
+                <input class="field" type="email" name="email" required placeholder="seu@email.com" />
+              </div>
+            </div>
+
+            <div>
+              <label style="display:block;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#6B7280;margin-bottom:8px;">Segmento *</label>
+              <select class="field" name="segmento" required>
+                <option value="" disabled selected>Selecione seu segmento</option>
+                <option value="padaria">Padaria</option>
+                <option value="restaurante">Restaurante</option>
+                <option value="lanchonete">Lanchonete</option>
+                <option value="cafeteria">Cafeteria</option>
+                <option value="distribuidor">Distribuidor</option>
+                <option value="food_service">Operação Food Service</option>
+                <option value="outro">Outro</option>
+              </select>
+            </div>
+
+            <button id="submit-btn" type="submit" class="bg-gold-grad" style="width:100%;padding:18px;border-radius:14px;border:none;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;color:#0A0A0A;cursor:pointer;margin-top:8px;box-shadow:0 8px 24px rgba(255,170,0,.28);transition:transform .2s,box-shadow .2s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 16px 36px rgba(255,170,0,.38)'" onmouseout="this.style.transform='none';this.style.boxShadow='0 8px 24px rgba(255,170,0,.28)'">
+              Quero transformar minha operação →
+            </button>
+
+            <p style="text-align:center;font-size:12px;color:#9CA3AF;">
+              Nossa equipe comercial entra em contato rapidamente.
+            </p>
+          </form>
+        </div>
+
+        <!-- Success -->
+        <div id="success-msg" style="display:none;border-radius:24px;padding:56px 44px;background:#F5F5F2;border:1px solid #EBEBE6;text-align:center;">
+          <div class="bg-gold-grad" style="width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;">
+            <svg width="32" height="32" fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <h3 style="font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:800;color:#111;margin-bottom:12px;">Recebemos seu contato!</h3>
+          <p style="font-size:15px;color:#9CA3AF;line-height:1.7;">Nossa equipe vai entrar em contato com você em breve.<br/>Obrigado pelo interesse na Ben Foods.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer style="background:#0A0A0A;border-top:1px solid rgba(255,255,255,.06);">
+  <div style="max-width:1280px;margin:0 auto;padding:64px 32px 40px;">
+    <div style="display:grid;gap:48px;margin-bottom:56px;" id="footer-grid">
+
+      <!-- Brand -->
+      <div id="footer-brand">
+        <div style="display:flex;align-items:center;margin-bottom:20px;">
+          <img src="./logo-ben-foods.png" alt="Ben Foods" style="height:80px;width:auto;object-fit:contain;" />
+        </div>
+        <p style="font-size:14px;color:#6B7280;line-height:1.75;margin-bottom:24px;max-width:300px;">
+          Transformamos operações premium em operações inteligentes. Salgados congelados padronizados para o food service que exige resultado.
+        </p>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <a href="#" style="width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;transition:background .2s;" onmouseover="this.style.background='rgba(255,170,0,.15)'" onmouseout="this.style.background='rgba(255,255,255,.06)'" aria-label="Instagram">
+            <svg width="16" height="16" fill="#9CA3AF" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="#" style="width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;transition:background .2s;" onmouseover="this.style.background='rgba(255,170,0,.15)'" onmouseout="this.style.background='rgba(255,255,255,.06)'" aria-label="LinkedIn">
+            <svg width="16" height="16" fill="#9CA3AF" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a href="https://wa.me/5598984801255" target="_blank" style="width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;transition:background .2s;" onmouseover="this.style.background='rgba(255,170,0,.15)'" onmouseout="this.style.background='rgba(255,255,255,.06)'" aria-label="WhatsApp">
+            <svg width="16" height="16" fill="#9CA3AF" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Links -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;" id="footer-links">
+        <div>
+          <h4 style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:20px;">Empresa</h4>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <a href="#sobre"        style="font-size:14px;color:#6B7280;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#D1D5DB'" onmouseout="this.style.color='#6B7280'">Sobre a Ben Foods</a>
+            <a href="#diferenciais" style="font-size:14px;color:#6B7280;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#D1D5DB'" onmouseout="this.style.color='#6B7280'">Diferenciais</a>
+            <a href="#por-que"      style="font-size:14px;color:#6B7280;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#D1D5DB'" onmouseout="this.style.color='#6B7280'">Por que nos escolher</a>
+            <a href="#contato"      style="font-size:14px;color:#6B7280;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#D1D5DB'" onmouseout="this.style.color='#6B7280'">Contato</a>
+          </div>
+        </div>
+        <div>
+          <h4 style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:20px;">Segmentos</h4>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <a href="#contato" style="font-size:14px;color:#6B7280;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#D1D5DB'" onmouseout="this.style.color='#6B7280'">Padarias</a>
+            <a href="#contato" style="font-size:14px;color:#6B7280;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#D1D5DB'" onmouseout="this.style.color='#6B7280'">Restaurantes</a>
+            <a href="#contato" style="font-size:14px;color:#6B7280;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#D1D5DB'" onmouseout="this.style.color='#6B7280'">Lanchonetes & Cafeterias</a>
+            <a href="#contato" style="font-size:14px;color:#6B7280;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#D1D5DB'" onmouseout="this.style.color='#6B7280'">Distribuidores</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="border-top:1px solid rgba(255,255,255,.06);padding-top:32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+      <p style="font-size:13px;color:#4B5563;">© 2025 Ben Foods. Todos os direitos reservados.</p>
+      <p style="font-size:13px;color:#374151;font-style:italic;font-weight:500;">"Padrão, qualidade e eficiência pra sua operação vender melhor."</p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+  // Responsive layout adjustments
+  function applyLayout() {
+    var w = window.innerWidth;
+
+    // Navbar
+    document.getElementById('desk-links').style.display = w >= 768 ? 'flex' : 'none';
+    document.getElementById('desk-cta').style.display   = w >= 768 ? 'block' : 'none';
+    document.getElementById('menu-btn').style.display   = w >= 768 ? 'none' : 'flex';
+
+    // Hero grid — single column
+    var heroGrid = document.getElementById('hero-grid');
+    if (heroGrid) heroGrid.style.gridTemplateColumns = '1fr';
+
+
+    // Sobre grid — editorial 2-col on large
+    var sobreGrid = document.getElementById('sobre-grid');
+    if (sobreGrid) sobreGrid.style.gridTemplateColumns = w >= 1024 ? '1fr 1fr' : '1fr';
+
+    // Porque grid
+    var porqueGrid = document.getElementById('porque-grid');
+    if (w >= 1024) {
+      porqueGrid.style.gridTemplateColumns = '1fr 1fr';
+    } else {
+      porqueGrid.style.gridTemplateColumns = '1fr';
+    }
+
+    // Porque stats
+    var porqueStats = document.getElementById('porque-stats');
+    porqueStats.style.gridTemplateColumns = w < 480 ? '1fr' : '1fr 1fr';
+
+    // Form grid
+    var formGrid = document.getElementById('form-grid');
+    if (formGrid) formGrid.style.gridTemplateColumns = w >= 1024 ? '1fr 1fr' : '1fr';
+
+    // Tel/email grid
+    document.querySelector('.tel-email-grid').style.gridTemplateColumns = w < 500 ? '1fr' : '1fr 1fr';
+
+    // Footer grid
+    var footerGrid = document.getElementById('footer-grid');
+    footerGrid.style.gridTemplateColumns = w >= 1024 ? '1.3fr 1fr' : '1fr';
+  }
+
+  applyLayout();
+  window.addEventListener('resize', applyLayout);
+
+  // Mobile menu
+  document.getElementById('menu-btn').addEventListener('click', function() {
+    document.getElementById('mobile-menu').classList.toggle('open');
+  });
+  document.querySelectorAll('#mobile-menu a').forEach(function(el) {
+    el.addEventListener('click', function() {
+      document.getElementById('mobile-menu').classList.remove('open');
+    });
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+    a.addEventListener('click', function(e) {
+      var target = document.querySelector(this.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      var top = target.getBoundingClientRect().top + window.pageYOffset - 84;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    });
+  });
+
+  // Scroll reveal
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        var el = entry.target;
+        var delay = parseInt(el.dataset.delay || 0);
+        setTimeout(function() { el.classList.add('visible'); }, delay);
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(function(el, i) {
+    el.dataset.delay = (i % 4) * 80;
+    observer.observe(el);
+  });
+
+  // Phone mask
+  var phone = document.getElementById('telefone');
+  if (phone) {
+    phone.addEventListener('input', function(e) {
+      var v = e.target.value.replace(/\D/g, '').substring(0, 11);
+      if (v.length > 7)      v = '(' + v.slice(0,2) + ') ' + v.slice(2,7) + '-' + v.slice(7);
+      else if (v.length > 2) v = '(' + v.slice(0,2) + ') ' + v.slice(2);
+      else if (v.length > 0) v = '(' + v;
+      e.target.value = v;
+    });
+  }
+
+  // Form submit — replace the setTimeout with fetch() to a real endpoint when ready
+  document.getElementById('lead-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var btn = document.getElementById('submit-btn');
+    btn.textContent = 'Enviando...';
+    btn.style.opacity = '.75';
+    btn.disabled = true;
+    setTimeout(function() {
+      document.getElementById('form-card').style.display = 'none';
+      document.getElementById('success-msg').style.display = 'block';
+    }, 1400);
+  });
+
+  // Navbar shadow on scroll
+  window.addEventListener('scroll', function() {
+    var nav = document.getElementById('navbar');
+    nav.style.boxShadow = window.scrollY > 60 ? '0 4px 32px rgba(0,0,0,.4)' : 'none';
+  });
+</script>
+
+</body>
+</html>
